@@ -1,0 +1,103 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الاختبار الإلكتروني - الأحياء للسادس العلمي</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- شاشة البداية -->
+        <div id="start-screen" class="card active">
+            <header class="exam-header">
+                <h1>الاختبار الإلكتروني الشامل في مادة الأحياء</h1>
+                <p class="subtitle">الصف السادس العلمي (الأيض الخلوي - انقسام الخلية - الأنسجة النباتية)</p>
+            </header>
+
+            <div class="instructions">
+                <h3>تعليمات الاختبار:</h3>
+                <ul>
+                    <li>عدد الأسئلة: <strong>50 سؤالاً</strong> من نوع الاختيار من متعدد.</li>
+                    <li>الدرجة الكلية: <strong>10 درجات</strong> (لكل سؤال 0.2 درجة).</li>
+                    <li>مدة الاختبار: <strong>40 دقيقة</strong>، وسيتم تسليم الإجابات تلقائياً عند انتهاء الوقت.</li>
+                    <li>الأسئلة والخيارات مرتبة عشوائياً لكل طالب، ولا يمكن إعادة الاختبار بعد البدء.</li>
+                </ul>
+            </div>
+
+            <form id="student-form">
+                <div class="form-group">
+                    <label for="student-name">الاسم الثلاثي للطالب:</label>
+                    <input type="text" id="student-name" required placeholder="أدخل اسمك الكامل هنا...">
+                </div>
+                <div class="form-group">
+                    <label for="student-group">المجموعة / الشعبة:</label>
+                    <input type="text" id="student-group" required placeholder="مثال: المجموعة A أو اسم المدرسة...">
+                </div>
+                <button type="submit" class="btn primary-btn">ابدأ الاختبار الآن</button>
+            </form>
+        </div>
+
+        <!-- شاشة الاختبار -->
+        <div id="quiz-screen" class="card hidden">
+            <div class="top-bar">
+                <div class="student-badge" id="display-student-info"></div>
+                <div class="timer-box" id="timer">40:00</div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-text">
+                    <span>السؤال <span id="current-q-num">1</span> من 50</span>
+                    <span id="answered-count">تمت الإجابة على: 0 / 50</span>
+                </div>
+                <div class="progress-bar">
+                    <div id="progress-fill"></div>
+                </div>
+            </div>
+
+            <div id="question-box" class="question-container">
+                <h2 id="question-text"></h2>
+                <div id="options-container" class="options-grid"></div>
+            </div>
+
+            <div class="navigation-buttons">
+                <button type="button" id="prev-btn" class="btn secondary-btn" disabled>السابق</button>
+                <button type="button" id="next-btn" class="btn primary-btn">التالي</button>
+                <button type="button" id="submit-btn" class="btn success-btn hidden">إنهاء وتسليم الإجابات</button>
+            </div>
+
+            <div class="question-palette">
+                <p>لوحة التنقل السريع بين الأسئلة:</p>
+                <div id="palette-grid" class="palette-grid"></div>
+            </div>
+        </div>
+
+        <!-- شاشة النتيجة -->
+        <div id="result-screen" class="card hidden">
+            <div class="result-header">
+                <h2>تم تسليم الاختبار بنجاح</h2>
+                <p id="result-student-details"></p>
+            </div>
+
+            <div class="score-summary">
+                <div class="score-circle">
+                    <span id="final-score">0.0</span>
+                    <small>من 10</small>
+                </div>
+                <div class="score-stats">
+                    <p>الإجابات الصحيحة: <strong id="correct-count" class="text-success">0</strong> من 50</p>
+                    <p>الإجابات الخاطئة / المتروكة: <strong id="wrong-count" class="text-danger">0</strong></p>
+                    <p>النسبة المئوية: <strong id="percentage-score">0%</strong></p>
+                </div>
+            </div>
+
+            <div class="review-section">
+                <h3>مراجعة الإجابات التفصيلية:</h3>
+                <div id="review-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
